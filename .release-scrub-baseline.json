@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "accepted": [
+    {
+      "rule": "path.drive-letter",
+      "path": "README.md",
+      "fingerprint": "e2a7e13959242ba0be8a665cfb1ce4e2cd56bda99236173d814f717e6d263d47"
+    },
+    {
+      "rule": "path.drive-letter",
+      "path": "src/config.rs",
+      "fingerprint": "d2954541fb3374d7d84ee230a5896901fe7791aaa334b0973aef7c166865ad73"
+    },
+    {
+      "rule": "pii.email",
+      "path": "src/glob.rs",
+      "fingerprint": "03340054ab7b6d74951e50f9e0f59670db6489e4ad0446e0a27e471529510614"
+    },
+    {
+      "rule": "path.drive-letter",
+      "path": "src/rules.rs",
+      "fingerprint": "1f5a75f9efc72ecaa532e833b2572c61b7f321d202a23cf63bd5dac27eda60e9"
+    },
+    {
+      "rule": "path.drive-letter",
+      "path": "src/rules.rs",
+      "fingerprint": "78ea3f010cf5f398c66f3c1c519875a9ddb3f6f0b701ddc6cdfe1493146e5668"
+    },
+    {
+      "rule": "pii.email",
+      "path": "src/rules.rs",
+      "fingerprint": "c7cc3caaab33dab41970b54cb51b19663733a35ad5c9eff8ebadbb62cb2fca7f"
+    },
+    {
+      "rule": "secret.assignment",
+      "path": "src/rules.rs",
+      "fingerprint": "c77d295928c67915046f465bc51c556e5338821d8598b6b100c047813e52ea41"
+    },
+    {
+      "rule": "path.drive-letter",
+      "path": "tests/cli.rs",
+      "fingerprint": "b6f4e10a13e2ffdf625485a5aefbc73c004928a6d7e68b05ca7272e3298a4574"
+    },
+    {
+      "rule": "pii.email",
+      "path": "tests/cli.rs",
+      "fingerprint": "e8fe96b9c9f488e20b2541cf368cfe790c52e2f6f38a95a6916294ca4d8d0afc"
+    }
+  ]
+}
