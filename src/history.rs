@@ -54,12 +54,18 @@ pub fn scan(t: &Target, shown_path: &Path, cfg: &Config, m: &Matcher) -> Result<
     let stdout = child.stdout.take().expect("stdout is piped");
 
     let mut found: Vec<Finding> = Vec::new();
-    let mut seen: HashMap<String, usize> = HashMap::new();
-    let mut add = |mut f: Finding, commit: &str| match seen.get(&f.fingerprint) {
-        Some(&i) => found[i].occurrences += 1,
+    // For each finding: its index, and the last commit counted, so a value seen twice in one commit counts once.
+    let mut seen: HashMap<String, (usize, String)> = HashMap::new();
+    let mut add = |mut f: Finding, commit: &str| match seen.get_mut(&f.fingerprint) {
+        Some((i, last)) => {
+            if last != commit {
+                found[*i].occurrences += 1;
+                *last = commit.to_string();
+            }
+        }
         None => {
             f.commit = Some(commit.to_string());
-            seen.insert(f.fingerprint.clone(), found.len());
+            seen.insert(f.fingerprint.clone(), (found.len(), commit.to_string()));
             found.push(f);
         }
     };

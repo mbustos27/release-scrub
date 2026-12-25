@@ -246,6 +246,10 @@ fn history_finds_what_the_files_no_longer_show() {
     assert_eq!(hist.code, 1, "{}{}", hist.out, hist.err);
     assert!(hist.out.contains("deploy.txt:1:5") && hist.out.contains("secret.aws-access-key"), "{}", hist.out);
     assert!(hist.out.contains("and 2 commits"), "{}", hist.out);
+    // The author and committer lines of one commit are one commit, not two.
+    let terms = config(proj.parent().unwrap(), &["Fixture"]);
+    let named = run(&["scan", "--history", s(&proj), "--config", s(&terms)]);
+    assert!(named.out.contains("personal term 1 (F***)  (2 commits)"), "{}", named.out);
     let all = run(&["scan", s(&proj), "--all-files", "--config", s(&cfg)]);
     assert_eq!(all.code, 1, "--all-files reads ignored files too: {}", all.out);
 }
